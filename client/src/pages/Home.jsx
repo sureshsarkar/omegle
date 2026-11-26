@@ -3,6 +3,7 @@ import { MousePointerClick, Shuffle, MessagesSquare, Video, Camera, Languages, F
 import StartChatButtons from '../components/StartChatButtons';
 import OnlineBadge from '../components/OnlineBadge';
 import { useT } from '../context/useAppStore';
+import { useSEO } from '../hooks/useSEO';
 import { connectPresence } from '../services/chatController';
 
 const steps = [
@@ -57,8 +58,19 @@ function CardGrid({ items }) {
   );
 }
 
+const faqs = [
+  ['Is Omeet free, and do I need to sign up?', 'Omeet is free. There is no registration, login, email or phone verification. You get a temporary guest ID automatically and can start chatting immediately.'],
+  ['How does random video chat work?', 'Click Start Video Chat and allow your camera. Our server pairs you with another online user and connects you directly with WebRTC. Press Next to meet someone new at any time.'],
+  ['Are my video and chats recorded?', 'No. Video and audio go peer-to-peer between users and are never recorded or stored. Text chats are temporary and are cleared when you move to another person.'],
+  ['How do I stay safe talking to strangers?', 'Never share personal information. You can report or block anyone in one click, and reported users are never matched with you again. You must be 18 or older to use Omeet.'],
+  ['Can I use Omeet on my phone?', 'Yes. Omeet works in modern mobile browsers, with front and back camera switching and a chat panel designed for small screens.'],
+];
+
 export default function Home() {
   const t = useT();
+  useSEO({
+    description: 'Free random video chat with strangers worldwide. No sign-up, no login. Start a live video or text chat and skip to the next person anytime.',
+  });
   useEffect(() => { connectPresence(); }, []);
 
   return (
@@ -111,6 +123,20 @@ export default function Home() {
         <CardGrid items={safety} />
         <div className="card mx-auto mt-10 max-w-3xl border-amber-500/30 bg-amber-500/5 p-5 text-center text-sm text-muted">
           <b className="text-ink">Safety warning:</b> you are talking to strangers. Never share your full name, location, passwords or money. If anything makes you uncomfortable, press <b className="text-ink">Report</b> or <b className="text-ink">Next</b>.
+        </div>
+      </Section>
+
+      <Section id="faq" eyebrow="FAQ" title="Frequently asked questions">
+        <div className="mx-auto max-w-3xl space-y-3">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="card group p-5 open:border-brand/50">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                <h3 className="text-base">{q}</h3>
+                <span className="text-brand-400 transition group-open:rotate-45" aria-hidden>+</span>
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{a}</p>
+            </details>
+          ))}
         </div>
       </Section>
 

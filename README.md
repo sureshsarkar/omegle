@@ -47,6 +47,14 @@ All matching is server-side. A user is `idle → queued → in_call`. Only queue
 - Mongo TTL indexes delete inactive sessions (`SESSION_TTL_HOURS`), reports (30 days), blocks (7 days).
 - 18+ gate and community guideline notice before first use; helmet + CORS allow-list.
 
+## SEO
+- `client/index.html`: title, description, keywords, canonical, Open Graph + Twitter cards, JSON-LD (`WebSite`, `WebApplication`, `FAQPage`), `<noscript>` fallback, web manifest.
+- `client/vite.config.js` injects your domain and generates `robots.txt` and `sitemap.xml` at build. **Set `VITE_SITE_URL=https://your-domain.com`** (see `client/.env.example`) before `npm run build`.
+- `/chat` is `noindex` and disallowed in robots.txt (it is an app screen, not content). The landing page has one `<h1>`, semantic sections and an FAQ that matches the FAQ structured data.
+- The host must serve `index.html` for unknown paths (SPA fallback) and serve `robots.txt`/`sitemap.xml` as static files.
+- Limitation: this is a client-rendered SPA. Google renders JS, but for maximum SEO consider prerendering the landing page (e.g. `vite-plugin-ssr`/prerender) and adding more content pages (blog, per-language landing pages).
+- After deploying: submit the sitemap in Google Search Console and Bing Webmaster Tools, and check the share card with the Facebook/LinkedIn debuggers.
+
 ## Production notes / external infrastructure
 1. **TURN server (important):** STUN alone fails for ~10–20% of users (symmetric NAT, corporate/mobile networks). Run [coturn](https://github.com/coturn/coturn) or use a provider (Twilio, Metered, Cloudflare) and set `TURN_URLS`, `TURN_USERNAME`, `TURN_CREDENTIAL` in `server/.env`. For production, use short-lived TURN credentials.
 2. **HTTPS** is mandatory for camera access. Terminate TLS at a reverse proxy (Nginx/Caddy) that also proxies WebSocket upgrades on `/socket.io`.

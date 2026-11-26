@@ -4,12 +4,97 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0b14" />
-    <meta name="description" content="Meet random people through live video and text chat. No sign-up, no login." />
+
+    <title>Omeet – Free Random Video Chat with Strangers | No Login</title>
+    <meta name="description" content="Free random video chat with strangers worldwide. No sign-up, no login. Start a live video or text chat and skip to the next person anytime." />
+    <meta name="keywords" content="random video chat, omegle alternative, talk to strangers, free video chat, anonymous chat, chat with strangers, no login video chat, text chat, meet new people" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Omeet" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Omeet" />
+    <meta property="og:title" content="Omeet – Free Random Video Chat with Strangers" />
+    <meta property="og:description" content="Instant random video and text chat with people worldwide. No sign-up, no login. Click, connect, skip." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Omeet – random video chat" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Omeet – Free Random Video Chat with Strangers" />
+    <meta name="twitter:description" content="Instant random video and text chat with people worldwide. No sign-up, no login." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>Omeet — Random Video Chat</title>
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "Omeet",
+            "description": "Free random video and text chat with strangers. No login required.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "__SITE_URL__/#app",
+            "name": "Omeet",
+            "url": "__SITE_URL__/",
+            "applicationCategory": "SocialNetworkingApplication",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires WebRTC support and a camera/microphone for video chat",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Omeet free, and do I need to sign up?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Omeet is free. There is no registration, login, email or phone verification. You get a temporary guest ID automatically and can start chatting immediately." }
+              },
+              {
+                "@type": "Question",
+                "name": "How does random video chat work?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Click Start Video Chat and allow your camera. Our server pairs you with another online user and connects you directly with WebRTC. Press Next to meet someone new at any time." }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my video and chats recorded?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. Video and audio go peer-to-peer between users and are never recorded or stored. Text chats are temporary and are cleared when you move to another person." }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I stay safe talking to strangers?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Never share personal information. You can report or block anyone in one click, and reported users are never matched with you again. You must be 18 or older to use Omeet." }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use Omeet on my phone?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Omeet works in modern mobile browsers, with front and back camera switching and a chat panel designed for small screens." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <script>
       try {
         var t = localStorage.getItem('theme');
@@ -19,6 +104,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="font-family:system-ui,sans-serif;max-width:640px;margin:10vh auto;padding:0 20px;color:#eee;background:#0b0b14">
+        <h1>Omeet – Free Random Video Chat</h1>
+        <p>Meet new people instantly through live video and text chat. No sign-up and no login required. Omeet needs JavaScript and WebRTC to connect you with strangers, so please enable JavaScript to start chatting. You must be 18 or older.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

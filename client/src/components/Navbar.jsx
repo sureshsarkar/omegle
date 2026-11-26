@@ -25,6 +25,7 @@ function Navbar() {
           <a href="#how" className="transition hover:text-ink">{t('how')}</a>
           <a href="#features" className="transition hover:text-ink">{t('features')}</a>
           <a href="#safety" className="transition hover:text-ink">{t('safety')}</a>
+          <a href="#faq" className="transition hover:text-ink">FAQ</a>
         </div>
         <div className="flex items-center gap-2">
           <label className="relative flex items-center">

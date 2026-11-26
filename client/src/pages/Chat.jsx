@@ -4,6 +4,7 @@ import { CameraOff, Users, Flag } from 'lucide-react';
 import { useAppStore, useT } from '../context/useAppStore';
 import { endChat } from '../services/chatController';
 import { useFullscreen } from '../hooks/useFullscreen';
+import { useSEO } from '../hooks/useSEO';
 import VideoTile from '../components/VideoTile';
 import ControlBar from '../components/ControlBar';
 import ChatPanel from '../components/ChatPanel';
@@ -34,6 +35,7 @@ function StatusChip() {
 }
 
 export default function Chat() {
+  useSEO({ title: 'Live chat – Omeet', noindex: true });
   const navigate = useNavigate();
   const phase = useAppStore((s) => s.phase);
   const mode = useAppStore((s) => s.mode);
