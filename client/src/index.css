@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 247 251;
+  --surface: 255 255 255;
+  --surface2: 238 240 248;
+  --line: 223 227 240;
+  --ink: 18 20 33;
+  --muted: 100 106 130;
+}
+.dark {
+  --bg: 11 11 20;
+  --surface: 20 21 34;
+  --surface2: 29 31 49;
+  --line: 44 47 72;
+  --ink: 238 240 252;
+  --muted: 146 152 182;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  button { @apply select-none; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-bg; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-500 to-accent text-white shadow-glow hover:brightness-110 hover:-translate-y-0.5;
+  }
+  .btn-ghost { @apply btn bg-surface2 text-ink hover:bg-line; }
+  .btn-danger { @apply btn bg-red-500 text-white hover:bg-red-400; }
+  .card { @apply rounded-3xl border border-line bg-surface shadow-card; }
+  .glass { @apply bg-surface/70 backdrop-blur-xl border border-line/70; }
+  .text-gradient { @apply bg-gradient-to-r from-brand-400 via-brand-500 to-accent bg-clip-text text-transparent; }
+}
+
+/* Thin scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+
+.mirror { transform: scaleX(-1); }
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+.h-dvh-safe { height: 100dvh; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
