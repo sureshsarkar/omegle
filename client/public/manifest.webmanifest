@@ -1,6 +1,6 @@
 {
-  "name": "Omeet – Random Video Chat",
-  "short_name": "Omeet",
+  "name": "Omegle – Random Video Chat",
+  "short_name": "Omegle",
   "description": "Free random video and text chat with strangers. No login.",
   "start_url": "/",
   "display": "standalone",

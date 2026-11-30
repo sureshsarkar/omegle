@@ -1,4 +1,4 @@
-# Omeet — Random Video Chat (MERN)
+# Omegle — Random Video Chat (MERN)
 
 Omegle-style random video + text chat. No login, no registration: every visitor gets a temporary guest identity.
 

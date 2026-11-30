@@ -18,10 +18,10 @@ export function LogoMark({ size = 36 }) {
 
 export default function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5 rounded-xl" aria-label="Omeet home">
+    <Link to="/" className="flex items-center gap-2.5 rounded-xl" aria-label="Omegle home">
       <LogoMark />
       <span className="text-xl font-extrabold tracking-tight">
-        Om<span className="text-gradient">eet</span>
+        Om<span className="text-gradient">egle</span>
       </span>
     </Link>
   );

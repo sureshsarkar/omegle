@@ -35,7 +35,7 @@ function StatusChip() {
 }
 
 export default function Chat() {
-  useSEO({ title: 'Live chat – Omeet', noindex: true });
+  useSEO({ title: 'Live chat – Omegle', noindex: true });
   const navigate = useNavigate();
   const phase = useAppStore((s) => s.phase);
   const mode = useAppStore((s) => s.mode);

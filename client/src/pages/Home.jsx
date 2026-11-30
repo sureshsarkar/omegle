@@ -59,11 +59,11 @@ function CardGrid({ items }) {
 }
 
 const faqs = [
-  ['Is Omeet free, and do I need to sign up?', 'Omeet is free. There is no registration, login, email or phone verification. You get a temporary guest ID automatically and can start chatting immediately.'],
+  ['Is Omegle free, and do I need to sign up?', 'Omegle is free. There is no registration, login, email or phone verification. You get a temporary guest ID automatically and can start chatting immediately.'],
   ['How does random video chat work?', 'Click Start Video Chat and allow your camera. Our server pairs you with another online user and connects you directly with WebRTC. Press Next to meet someone new at any time.'],
   ['Are my video and chats recorded?', 'No. Video and audio go peer-to-peer between users and are never recorded or stored. Text chats are temporary and are cleared when you move to another person.'],
-  ['How do I stay safe talking to strangers?', 'Never share personal information. You can report or block anyone in one click, and reported users are never matched with you again. You must be 18 or older to use Omeet.'],
-  ['Can I use Omeet on my phone?', 'Yes. Omeet works in modern mobile browsers, with front and back camera switching and a chat panel designed for small screens.'],
+  ['How do I stay safe talking to strangers?', 'Never share personal information. You can report or block anyone in one click, and reported users are never matched with you again. You must be 18 or older to use Omegle.'],
+  ['Can I use Omegle on my phone?', 'Yes. Omegle works in modern mobile browsers, with front and back camera switching and a chat panel designed for small screens.'],
 ];
 
 export default function Home() {

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const DEFAULT_TITLE = 'Omeet – Free Random Video Chat with Strangers | No Login';
+const DEFAULT_TITLE = 'Omegle – Free Random Video Chat with Strangers | No Login';
 
 function setMeta(selector, attr, value) {
   let el = document.head.querySelector(selector);
