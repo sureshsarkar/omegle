@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_URL || '';
+// Tolerate a trailing slash in VITE_API_URL ("https://x.onrender.com/" would produce "//api/...")
+const BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
 const TOKEN_KEY = 'guest_token';
 
@@ -30,4 +31,4 @@ export async function fetchIceServers() {
   }
 }
 
-export const socketUrl = () => import.meta.env.VITE_API_URL || undefined;
+export const socketUrl = () => BASE || undefined;

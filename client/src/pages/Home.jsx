@@ -4,6 +4,8 @@ import StartChatButtons from '../components/StartChatButtons';
 import OnlineBadge from '../components/OnlineBadge';
 import { useT } from '../context/useAppStore';
 import { useSEO } from '../hooks/useSEO';
+import { isStandalone } from '../hooks/useInstall';
+import InstallButton from '../components/InstallButton';
 import { connectPresence } from '../services/chatController';
 
 const steps = [
@@ -71,6 +73,7 @@ export default function Home() {
   useSEO({
     description: 'Free random video chat with strangers worldwide. No sign-up, no login. Start a live video or text chat and skip to the next person anytime.',
   });
+  const standalone = isStandalone();
   useEffect(() => { connectPresence(); }, []);
 
   return (
@@ -94,12 +97,15 @@ export default function Home() {
           <div className="mt-10 animate-fadeUp" style={{ animationDelay: '200ms' }}>
             <StartChatButtons />
           </div>
+          <div className="mt-4 w-full max-w-xs sm:hidden"><InstallButton /></div>
           <p className="mt-5 flex items-center gap-2 text-xs text-muted">
             <ShieldAlert size={14} /> 18+ only · No login · Not recorded
           </p>
         </div>
       </div>
 
+      {/* Marketing/SEO content is hidden inside the installed app, which should feel like a native app */}
+      {!standalone && (<>
       <Section id="how" eyebrow="How it works" title="Three clicks to a new conversation">
         <div className="grid gap-5 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, i) => (
@@ -147,6 +153,7 @@ export default function Home() {
           <div className="mt-8 flex justify-center"><StartChatButtons /></div>
         </div>
       </section>
+      </>)}
     </>
   );
 }

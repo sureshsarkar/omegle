@@ -49,6 +49,8 @@ export const useAppStore = create((set, get) => ({
   setTheme: (theme) => {
     write('theme', theme);
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    // keep the phone's status bar / browser chrome colour in sync with the theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b0b14' : '#f6f7fb');
     set({ theme });
   },
   toggleTheme: () => get().setTheme(get().theme === 'dark' ? 'light' : 'dark'),

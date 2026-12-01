@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -34,7 +35,52 @@ export default defineConfig(({ mode }) => {
   const target = env.VITE_PROXY_TARGET || 'http://localhost:5000';
 
   return {
-    plugins: [react(), seo(siteUrl)],
+    plugins: [
+      react(),
+      seo(siteUrl),
+      VitePWA({
+        registerType: 'autoUpdate',
+        injectRegister: false,
+        includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+        manifest: {
+          id: '/',
+          name: 'Omegle – Random Video Chat',
+          short_name: 'Omegle',
+          description: 'Free random video and text chat with strangers. No login.',
+          start_url: '/?source=pwa',
+          scope: '/',
+          display: 'standalone',
+          orientation: 'any',
+          background_color: '#0b0b14',
+          theme_color: '#0b0b14',
+          categories: ['social', 'communication'],
+          icons: [
+            { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          ],
+          shortcuts: [
+            { name: 'Start Video Chat', short_name: 'Video', url: '/?start=video', icons: [{ src: '/icon-192.png', sizes: '192x192' }] },
+            { name: 'Text Chat', short_name: 'Text', url: '/?start=text', icons: [{ src: '/icon-192.png', sizes: '192x192' }] },
+          ],
+        },
+        workbox: {
+          globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+          globIgnores: ['og-image.png'],
+          navigateFallback: '/index.html',
+          // Never let the service worker touch API or realtime socket traffic
+          navigateFallbackDenylist: [/^\/api\//, /^\/socket\.io\//],
+          cleanupOutdatedCaches: true,
+          runtimeCaching: [
+            {
+              urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
+              handler: 'StaleWhileRevalidate',
+              options: { cacheName: 'google-fonts', expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 } },
+            },
+          ],
+        },
+      }),
+    ],
     server: {
       port: 5173,
       host: true,

@@ -1,9 +1,11 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Video, MessageSquare, ShieldCheck, CameraOff, Loader2 } from 'lucide-react';
 import Modal from './Modal';
 import { useAppStore, useT } from '../context/useAppStore';
 import { startChat } from '../services/chatController';
+
+let deepLinkHandled = false;
 
 /** Start buttons + age/guidelines gate + camera permission error handling. Used on the landing page. */
 export default function StartChatButtons({ size = 'lg' }) {
@@ -24,6 +26,18 @@ export default function StartChatButtons({ size = 'lg' }) {
   }, [navigate]);
 
   const request = (mode) => (ageAccepted ? launch(mode) : setGate(mode));
+
+  // App shortcuts / deep links: /?start=video | /?start=text (handled once per page load)
+  useEffect(() => {
+    if (deepLinkHandled) return;
+    const mode = new URLSearchParams(window.location.search).get('start');
+    if (mode === 'video' || mode === 'text') {
+      deepLinkHandled = true;
+      window.history.replaceState(null, '', '/');
+      request(mode);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const confirm = () => {
     acceptAge();

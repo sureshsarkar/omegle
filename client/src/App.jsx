@@ -1,4 +1,6 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { useAppStore } from './context/useAppStore';
+import { IOSInstallGuide } from './components/InstallButton';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import ChatLayout from './layouts/ChatLayout';
@@ -14,8 +16,19 @@ const Fallback = () => (
 );
 
 export default function App() {
+  // Connectivity feedback, like a native app
+  useEffect(() => {
+    const notify = (t) => useAppStore.getState().notify(t);
+    const off = () => notify('You are offline. Reconnect to chat.');
+    const on = () => notify('Back online.');
+    window.addEventListener('offline', off);
+    window.addEventListener('online', on);
+    return () => { window.removeEventListener('offline', off); window.removeEventListener('online', on); };
+  }, []);
+
   return (
     <>
+      <IOSInstallGuide />
       <Suspense fallback={<Fallback />}>
         <Routes>
           <Route element={<MainLayout />}>

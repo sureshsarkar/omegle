@@ -1,6 +1,7 @@
 import { io } from 'socket.io-client';
 import { useAppStore } from '../context/useAppStore';
 import { ensureGuestSession, fetchIceServers, clearToken, socketUrl } from './api';
+import { haptic } from '../utils/native';
 
 /**
  * Imperative controller for socket signaling + WebRTC + local media.
@@ -98,6 +99,7 @@ function bindSocket(s) {
     set({ messages: [], unread: 0, error: null, quality: 'unknown', remoteStream: null });
     if (mode === 'text' || get().mode === 'text') {
       set({ phase: 'connected' });
+      haptic([15, 40, 15]);
       return;
     }
     set({ phase: 'connecting' });
@@ -141,6 +143,7 @@ function bindSocket(s) {
 
   s.on('receive_message', ({ text, ts }) => {
     if (get().phase !== 'connected') return;
+    haptic(10);
     const chatOpen = get().chatOpen;
     store.setState((st) => ({
       messages: [...st.messages, { id: `r${++msgSeq}`, from: 'them', text, ts }],
@@ -299,6 +302,7 @@ function createPeer() {
       clearTimeout(connectTimer);
       clearTimeout(disconnectTimer);
       set({ phase: 'connected', error: null });
+      haptic([15, 40, 15]);
       startStats();
     } else if (st === 'disconnected') {
       set({ quality: 'poor' });

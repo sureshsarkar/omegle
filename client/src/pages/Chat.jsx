@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CameraOff, Users, Flag } from 'lucide-react';
 import { useAppStore, useT } from '../context/useAppStore';
-import { endChat } from '../services/chatController';
+import { endChat, nextPartner } from '../services/chatController';
+import { useWakeLock } from '../hooks/useWakeLock';
+import { haptic } from '../utils/native';
 import { useFullscreen } from '../hooks/useFullscreen';
 import { useSEO } from '../hooks/useSEO';
 import VideoTile from '../components/VideoTile';
@@ -70,6 +72,28 @@ export default function Chat() {
     };
   }, []);
 
+  // Keep the screen on while searching / in a call
+  useWakeLock(phase === 'searching' || phase === 'connecting' || phase === 'connected');
+
+  // Swipe left on the video to skip to the next person (like short-video apps)
+  const touch = useRef(null);
+  const onTouchStart = useCallback((e) => {
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY };
+  }, []);
+  const onTouchEnd = useCallback((e) => {
+    const s = touch.current;
+    touch.current = null;
+    if (!s) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - s.x;
+    const dy = Math.abs(t.clientY - s.y);
+    if (dx < -110 && dy < 60 && useAppStore.getState().phase === 'connected') {
+      haptic(20);
+      nextPartner();
+    }
+  }, []);
+
   const openReport = useCallback(() => setReporting(true), []);
   const toggleChat = useCallback(() => setChatOpen(!useAppStore.getState().chatOpen), [setChatOpen]);
 
@@ -83,7 +107,7 @@ export default function Chat() {
       {/* ---------- Stage ---------- */}
       <section ref={stageRef} className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-neutral-950 text-white">
         {/* top bar */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-3 sm:p-4">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-3 pt-[max(env(safe-area-inset-top),0.75rem)] sm:p-4">
           <div className="pointer-events-auto flex items-center gap-2">
             <div className="hidden sm:block"><Logo /></div>
             <StatusChip />
@@ -107,7 +131,7 @@ export default function Chat() {
             <div className="flex w-full max-w-2xl flex-col"><ChatPanel full /></div>
           </div>
         ) : (
-          <div className="relative min-h-0 flex-1">
+          <div className="relative min-h-0 flex-1" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             {remoteStream && phase === 'connected' ? (
               <VideoTile stream={remoteStream} className="h-full w-full bg-black object-contain sm:object-cover" />
             ) : (

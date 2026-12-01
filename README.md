@@ -47,6 +47,12 @@ All matching is server-side. A user is `idle → queued → in_call`. Only queue
 - Mongo TTL indexes delete inactive sessions (`SESSION_TTL_HOURS`), reports (30 days), blocks (7 days).
 - 18+ gate and community guideline notice before first use; helmet + CORS allow-list.
 
+## PWA / mobile app experience
+- Installable (Android/desktop Chrome & Edge: native prompt via the **Install** buttons; iOS Safari: in-app "Add to Home Screen" guide). Works standalone/full-screen with its own icon, splash colour, maskable icon and shortcuts (Start Video Chat / Text Chat).
+- Service worker (vite-plugin-pwa/Workbox) precaches the app shell for instant loads and offline start; `/api` and `/socket.io` are never cached. Updates apply automatically.
+- App-like touches: safe-area insets (notches), settings bottom sheet, haptic feedback, screen wake lock during calls, swipe-left-on-video = Next, online/offline toasts, status-bar colour follows the theme, no double-tap zoom, installed mode hides marketing content and footer.
+- Test the install flow on the deployed HTTPS site (service workers/installs require HTTPS or localhost). Run `npm run build && npm run preview` to test the production build locally.
+
 ## SEO
 - `client/index.html`: title, description, keywords, canonical, Open Graph + Twitter cards, JSON-LD (`WebSite`, `WebApplication`, `FAQPage`), `<noscript>` fallback, web manifest.
 - `client/vite.config.js` injects your domain and generates `robots.txt` and `sitemap.xml` at build. **Set `VITE_SITE_URL=https://your-domain.com`** (see `client/.env.example`) before `npm run build`.
